@@ -26,9 +26,10 @@ function useProjectRoute() {
     if (project) {
       window.scrollTo({ top: 0, behavior: 'instant' })
     } else if (from) {
-      // Al volver de un proyecto, ir a la sección pedida (por defecto, proyectos)
+      // Al volver de un proyecto, ir a la sección pedida; en proyectos, al que se estaba viendo
       const id = window.location.hash.slice(1) || 'proyectos'
-      document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+      const target = id === 'proyectos' ? `proyecto-${from.slug}` : id
+      document.getElementById(target)?.scrollIntoView({ behavior: 'instant' })
     }
   }, [project])
 

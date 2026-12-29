@@ -24,7 +24,7 @@ export const projects = [
     name: "Papa John's",
     Content: PapaJohns,
     fullPage: true,
-    image: null,
+    image: 'assets/proyectos/papa-jhons/videocase-portada.jpg',
   },
   {
     slug: 'dacsa',
