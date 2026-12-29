@@ -31,7 +31,7 @@ function RevealVideo({ src, label }) {
   return (
     <div className="w-full overflow-x-clip">
       <div
-        className={`transition duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+        className={`transition duration-1000 ease-salida ${
           visible ? 'opacity-100' : 'opacity-0 motion-safe:translate-x-1/2 motion-safe:scale-90'
         }`}
       >
@@ -39,7 +39,7 @@ function RevealVideo({ src, label }) {
           ref={videoRef}
           src={src}
           aria-label={label}
-          className="aspect-2272/1080 w-full rounded-2xl bg-black md:rounded-3xl"
+          className="aspect-2272/1080 w-full bg-black"
           controls
           muted
           loop

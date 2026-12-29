@@ -1,5 +1,6 @@
 import BackgroundVideo from '../../BackgroundVideo'
 import BackLink from '../../BackLink'
+import ColorFade from '../../layout/ColorFade'
 import SpotPlayer from '../../SpotPlayer'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/proyectos/dacsa`
@@ -32,16 +33,22 @@ const GUTTER = 'px-4 md:px-8'
 const TITLE = 'text-[1.75rem] leading-[1.2] font-bold tracking-tight text-balance md:text-4xl md:leading-[1.15] 2xl:text-5xl 2xl:leading-[1.15]'
 const TEXT = 'text-lg leading-relaxed text-pretty md:text-xl md:leading-relaxed 2xl:text-2xl 2xl:leading-relaxed'
 
-function Fade({ className }) {
-  return <div aria-hidden="true" className={`h-32 bg-linear-to-b md:h-48 ${className}`} />
-}
+// El color de cada sección, en orden; el último es el del pie de página
+const COLORS = [
+  'bg-white text-black',
+  'bg-white text-black',
+  'bg-amarillo text-black',
+  'bg-white text-black',
+  'bg-amarillo text-black',
+  'bg-amarillo text-black',
+]
 
 // Contenido de la página #/proyectos/dacsa.
 // Las imágenes y los vídeos llenan la pantalla de borde a borde; el texto acompaña
 function Dacsa() {
   return (
-    <>
-      <section className="flex min-h-dvh flex-col bg-black pt-16 text-white">
+    <ColorFade colors={COLORS}>
+      <section className="flex min-h-dvh flex-col pt-16 text-white">
         <div className="relative flex grow flex-col justify-between gap-40 overflow-clip">
           <BackgroundVideo src={`${ASSETS}/portada.mp4`} poster={`${ASSETS}/portada.webp`} />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-black via-black/70 to-transparent" />
@@ -55,7 +62,7 @@ function Dacsa() {
         </div>
       </section>
 
-      <section className="bg-black text-white">
+      <section>
         <div className={`grid gap-8 pt-12 pb-20 md:grid-cols-2 md:gap-x-12 md:pt-20 md:pb-28 lg:grid-cols-3 xl:gap-x-20 ${GUTTER}`}>
           <h2 className={`md:col-span-2 lg:col-span-1 ${TITLE}`}>
             Madrid y Valencia llevan años viviendo un amor de verano.
@@ -89,7 +96,7 @@ function Dacsa() {
               style={{ '--desde': from }}
             />
           ))}
-          <div className={`absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/45 text-center ${GUTTER}`}>
+          <div className={`absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/45 text-center text-white ${GUTTER}`}>
             <p className={TEXT}>Una campaña donde Dacsa le pregunta a Madrid:</p>
             <h2 className="text-4xl leading-tight font-bold tracking-tight text-balance italic md:text-6xl 2xl:text-7xl">
               ¿Quieres casarte conmigo?
@@ -98,7 +105,7 @@ function Dacsa() {
         </div>
       </section>
 
-      <section className="grid bg-amarillo text-black md:grid-cols-2 lg:grid-cols-[3fr_2fr]">
+      <section className="grid md:grid-cols-2 lg:grid-cols-[3fr_2fr]">
         <img
           src={`${ASSETS}/arroz.webp`}
           alt="Unas manos con anillo pelan una gamba sobre un plato de arroz"
@@ -118,9 +125,8 @@ function Dacsa() {
           </p>
         </div>
       </section>
-      <Fade className="from-amarillo to-white" />
 
-      <section className="bg-white text-black">
+      <section>
         <div className={`grid gap-5 pt-4 pb-10 md:grid-cols-2 md:items-end md:gap-12 md:pb-14 ${GUTTER}`}>
           <h2>
             <span className={`block ${TEXT}`}>Miniserie de spots:</span>
@@ -133,9 +139,8 @@ function Dacsa() {
         </div>
         <SpotPlayer title="Los que se pelean se desean" spots={spots} />
       </section>
-      <Fade className="from-white to-black" />
 
-      <section className="bg-black text-white">
+      <section>
         <ul className="grid md:grid-cols-3">
           {posters.map(({ file, alt }) => (
             <li key={file}>
@@ -153,7 +158,7 @@ function Dacsa() {
           ))}
         </ul>
         <div className={`flex flex-col gap-10 py-14 md:flex-row md:items-end md:justify-between md:py-20 ${GUTTER}`}>
-          <p className={`max-w-[24em] text-amarillo ${TITLE}`}>
+          <p className={`max-w-[24em] ${TITLE}`}>
             Porque después de tantos veranos juntos, quizá lo raro es no formalizarlo…
           </p>
           <div className="shrink-0">
@@ -161,7 +166,7 @@ function Dacsa() {
           </div>
         </div>
       </section>
-    </>
+    </ColorFade>
   )
 }
 

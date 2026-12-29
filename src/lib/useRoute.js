@@ -3,7 +3,6 @@ import { projects } from '../data/projects'
 
 const TITLE = 'Portfolio Angela'
 const HOME = { page: 'portada', title: TITLE }
-const LIST = { page: 'proyectos', title: `Proyectos · ${TITLE}` }
 const PROJECTS = new Map(
   projects.map((project) => [
     `#/proyectos/${project.slug}`,
@@ -11,10 +10,9 @@ const PROJECTS = new Map(
   ]),
 )
 
-// #proyectos es la lista, #/proyectos/<slug> un proyecto y lo demás, la portada
+// #/proyectos/<slug> es un proyecto y lo demás, la portada
 function getRoute() {
-  const { hash } = window.location
-  return hash === '#proyectos' ? LIST : (PROJECTS.get(hash) ?? HOME)
+  return PROJECTS.get(window.location.hash) ?? HOME
 }
 
 // Devuelve la página de la dirección actual y coloca el scroll al cambiar de una a otra
@@ -32,12 +30,15 @@ function useRoute() {
     const from = previous.current
     previous.current = route
     document.title = route.title
-    if (from === route) return
+    // Al abrir la web con una sección en la dirección hay que ir a ella: aún no existía al cargar
+    if (from === route && !(route === HOME && window.location.hash)) return
 
-    // En la portada, ir a la sección pedida; en la lista, al proyecto que se estaba viendo
+    // En la portada, ir a la sección pedida; al volver a la lista, al proyecto que se estaba viendo
     let target = null
-    if (route === HOME) target = window.location.hash.slice(1)
-    else if (route === LIST && from.project) target = `proyecto-${from.project.slug}`
+    if (route === HOME) {
+      target = window.location.hash.slice(1)
+      if (target === 'proyectos' && from.project) target = `proyecto-${from.project.slug}`
+    }
 
     const element = target && document.getElementById(target)
     if (element) element.scrollIntoView({ behavior: 'instant' })

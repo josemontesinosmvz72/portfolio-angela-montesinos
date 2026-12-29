@@ -1,13 +1,9 @@
-// Sección a pantalla completa de un color, con su degradado hacia la siguiente.
-// Dentro de ColorFade no lleva ni color ni degradado: los pone él
-function Section({ id, color = '', fade, children }) {
+// Sección a pantalla completa. No lleva color: se lo pone el ColorFade que la envuelve
+function Section({ id, children }) {
   return (
-    <>
-      <section id={id} className={`flex min-h-dvh items-center justify-center overflow-clip px-4 pt-16 md:px-8 ${color}`}>
-        {children}
-      </section>
-      {fade && <div aria-hidden="true" className={`h-40 bg-linear-to-b md:h-64 ${fade}`} />}
-    </>
+    <section id={id} className="flex min-h-dvh items-center justify-center overflow-clip px-4 pt-16 md:px-8">
+      {children}
+    </section>
   )
 }
 

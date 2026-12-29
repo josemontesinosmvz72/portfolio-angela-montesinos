@@ -16,7 +16,6 @@ function ProjectScroller({ projects }) {
   const [active, setActive] = useState(0)
   const track = useRef(null)
   const stage = useRef(null)
-  const title = useRef(null)
   const list = useRef(null)
 
   useLayoutEffect(() => {
@@ -39,9 +38,6 @@ function ProjectScroller({ projects }) {
       const column = getColumn(projects.length, reducedMotion.matches ? nearest : scrolled)
 
       column.forEach((position, index) => place(list.current.children[index], position))
-      // El título va encima del primer proyecto y se marcha con él
-      const [first] = column
-      place(title.current, { size: 1, y: first.y - first.size / 2 - 0.5, gaps: first.gaps - 2 })
       setActive(nearest)
     }
 
@@ -60,7 +56,7 @@ function ProjectScroller({ projects }) {
     <div
       ref={track}
       style={{ '--steps': projects.length - 1 }}
-      className="relative h-[calc(100svh-4rem+var(--steps)*70svh)] w-full max-w-[120rem] self-start"
+      className="relative h-[calc(100svh-4rem+var(--steps)*70svh)] mx-auto w-full max-w-[120rem]"
     >
       {/* Punto de la página en el que cada proyecto queda en el centro */}
       {projects.map(({ slug }, index) => (
@@ -75,11 +71,8 @@ function ProjectScroller({ projects }) {
 
       <div ref={stage} className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col">
         <div className="@container-size relative -mx-4 min-h-0 flex-1 overflow-clip md:-mx-8">
-          <h1 ref={title} className={`flex items-end justify-center text-4xl font-bold md:text-6xl ${CARD} ${PLACE}`}>
-            Proyectos
-          </h1>
           <ol ref={list}>
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <li key={project.slug} className={`scale-(--size) ${CARD} ${PLACE}`}>
                 <ProjectCard
                   project={project}
@@ -88,14 +81,6 @@ function ProjectScroller({ projects }) {
                     if (event.target.matches(':focus-visible')) goTo(project.slug)
                   }}
                 />
-                <span
-                  aria-hidden="true"
-                  className={`absolute bottom-0 scale-[calc(1/var(--size))] px-2.5 text-xs leading-none tabular-nums ${
-                    index % 2 === 0 ? 'right-full origin-bottom-right' : 'left-full origin-bottom-left'
-                  }`}
-                >
-                  ({index + 1})
-                </span>
               </li>
             ))}
           </ol>
@@ -109,7 +94,7 @@ function ProjectScroller({ projects }) {
                 type="button"
                 aria-current={active === index ? 'true' : undefined}
                 onClick={() => goTo(slug)}
-                className="block h-6 origin-left cursor-pointer text-sm font-medium tracking-tight whitespace-nowrap text-neutral-400 transition duration-300 ease-salida hover:text-white focus-visible:outline-2 focus-visible:outline-amarillo aria-[current]:scale-(--grow) aria-[current]:font-extrabold aria-[current]:text-amarillo motion-reduce:transition-none sm:text-xs md:text-sm 2xl:text-base"
+                className="block h-6 origin-left cursor-pointer text-sm font-medium tracking-tight whitespace-nowrap text-neutral-600 transition duration-300 ease-salida hover:text-black focus-visible:outline-2 focus-visible:outline-black aria-[current]:scale-(--grow) aria-[current]:font-extrabold aria-[current]:text-black motion-reduce:transition-none sm:text-xs md:text-base 2xl:text-base uppercase"
               >
                 {name}
               </button>

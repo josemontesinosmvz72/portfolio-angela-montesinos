@@ -1,5 +1,5 @@
-import LiquidText from '../LiquidText'
-import Section from '../layout/Section'
+import LiquidText from '../../LiquidText'
+import Section from '../../layout/Section'
 
 // La composición se mide en em: al cambiar el tamaño de letra base escala entera
 const FONT_SIZE = 'text-[length:min((100vw-2rem)/10,(100dvh-4rem)/10,10rem)]'
@@ -34,13 +34,7 @@ function Inicio() {
                 {text}{' '}
               </span>
             ))}
-            <span className="absolute top-[6.1em] left-[4.79em] -translate-x-1/2 font-normal whitespace-nowrap">
-              <span className="block text-center text-[max(0.354em,0.875rem)] leading-[1.1] tracking-tight">
-                Grab a coffee
-                <br />
-                and see for yourself
-              </span>
-            </span>
+            
           </LiquidText>
         </h1>
 

@@ -1,6 +1,6 @@
 // Imagen de un proyecto, o un hueco marcado mientras no la tenga. Ocupa todo su contenedor
 function ProjectImage({ image, alt = '', className = '' }) {
-  const box = `size-full rounded-3xl ${className}`
+  const box = `size-full ${className}`
 
   if (!image) {
     return (

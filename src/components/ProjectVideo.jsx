@@ -7,7 +7,7 @@ function ProjectVideo({ src, poster, label }) {
       aria-label={label}
       width="1920"
       height="1080"
-      className="aspect-video h-auto w-full rounded-2xl bg-black md:rounded-3xl"
+      className="aspect-video h-auto w-full bg-black"
       controls
       playsInline
       preload="none"

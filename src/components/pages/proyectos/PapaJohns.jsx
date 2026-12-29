@@ -1,4 +1,5 @@
 import FitLines from '../../FitLines'
+import ColorFade from '../../layout/ColorFade'
 import Section from '../../layout/Section'
 import ProjectVideo from '../../ProjectVideo'
 import Reveal from '../../Reveal'
@@ -27,11 +28,21 @@ const TITLE = 'font-bold tracking-tighter'
 const INTRO = 'text-[clamp(1.75rem,8.5vw,2.25rem)] leading-[1.15] font-bold tracking-tight md:text-5xl md:leading-[1.15] xl:text-6xl xl:leading-[1.15]'
 const TEXT = 'text-2xl leading-snug font-medium tracking-tight md:text-3xl xl:text-4xl xl:leading-snug'
 
+// El color de cada sección, en orden; el último es el del pie de página
+const COLORS = [
+  'bg-amarillo text-black',
+  'bg-white text-black',
+  'bg-amarillo text-black',
+  'bg-white text-black',
+  'bg-amarillo text-black',
+  'bg-amarillo text-black',
+]
+
 // Contenido de la página #/proyectos/papa-johns
 function PapaJohns() {
   return (
-    <>
-      <Section id="papa-johns" color="bg-amarillo text-black" fade="from-amarillo to-black">
+    <ColorFade colors={COLORS}>
+      <Section id="papa-johns">
         <div className="-mx-4 flex w-[calc(100%+2rem)] shrink-0 flex-col self-stretch md:-mx-8 md:w-[calc(100%+4rem)]">
           <div className="mx-auto flex w-full max-w-screen-2xl grow flex-col justify-between gap-12 px-4 py-8 md:px-8 md:py-12">
             <h1>
@@ -53,7 +64,7 @@ function PapaJohns() {
           </div>
 
           {/* Dos mitades iguales: al avanzar una entera, el bucle vuelve a empezar sin salto */}
-          <div aria-hidden="true" className="overflow-hidden bg-black py-2 text-base font-bold text-amarillo md:py-3 md:text-xl">
+          <div aria-hidden="true" className="overflow-hidden bg-white py-2 text-base font-bold text-black md:py-3 md:text-xl">
             <div className="flex w-max min-w-[200%] motion-safe:animate-desfilar hover:[animation-play-state:paused]">
               {[0, 1].map((half) => (
                 <div key={half} className="flex grow basis-1/2 justify-around">
@@ -89,14 +100,14 @@ function PapaJohns() {
         </div>
       </Section>
 
-      <Section id="papa-johns-idea" color="bg-black text-white" fade="from-black to-white">
+      <Section id="papa-johns-idea">
         <div className={`${CONTENT} space-y-12 md:space-y-16`}>
           <Reveal className={`grid gap-8 md:grid-cols-2 md:gap-12 ${TEXT}`}>
             <p className={RISE}>
               Cuando se apagan las luces de un local, aunque no sea el cumpleaños de nadie, siempre está esa persona
               ("iluminao") que empieza a cantar, y lo mejor es que no canta solo.
             </p>
-            <p className={`text-amarillo delay-150 md:self-end ${RISE}`}>
+            <p className={`delay-150 md:self-end ${RISE}`}>
               Papa John's cumple 10 años y por eso vamos a celebrarlo como se celebra siempre un cumpleaños:
             </p>
           </Reveal>
@@ -112,7 +123,7 @@ function PapaJohns() {
         </div>
       </Section>
 
-      <Section id="papa-johns-concepto" color="bg-white text-black" fade="from-white to-black">
+      <Section id="papa-johns-concepto">
         <div className={`${CONTENT} space-y-10 md:space-y-14`}>
           <Reveal>
             <h2 className={`${TITLE} ${RISE}`}>
@@ -128,14 +139,14 @@ function PapaJohns() {
         </div>
       </Section>
 
-      <Section id="papa-johns-apagon" color="bg-black text-white" fade="from-black to-amarillo">
+      <Section id="papa-johns-apagon">
         <div className={`${CONTENT} space-y-8 md:space-y-10`}>
           <h2 className={TITLE}>
             <FitLines lines={BLACKOUT} />
           </h2>
           {/* Empiezan todos encendidos y se van apagando en orden */}
           <Reveal>
-            <div aria-hidden="true" className="flex justify-between text-[8cqw] leading-none font-bold tracking-tighter text-amarillo">
+            <div aria-hidden="true" className="flex justify-between text-[8cqw] leading-none font-bold tracking-tighter">
               {COUNTDOWN.map((number, index) => (
                 <span
                   key={number}
@@ -154,7 +165,7 @@ function PapaJohns() {
         </div>
       </Section>
 
-      <Section id="papa-johns-final" color="bg-amarillo text-black" fade="from-amarillo to-black">
+      <Section id="papa-johns-final">
         <div className={CONTENT}>
           <Reveal>
             <p className={`${TITLE} ${RISE}`}>
@@ -163,7 +174,7 @@ function PapaJohns() {
           </Reveal>
         </div>
       </Section>
-    </>
+    </ColorFade>
   )
 }
 

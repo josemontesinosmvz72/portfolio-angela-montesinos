@@ -15,10 +15,12 @@ Un portfolio web hecho con React y Vite (JavaScript, sin TypeScript).
 
 Los colores principales son **amarillo, blanco y negro**.
 
-- Hay páginas (secciones a pantalla completa) de un solo color: toda la sección es amarilla, blanca o negra.
-- Al bajar con el scroll, el color de una sección se difumina en el de la siguiente. No debe haber cortes bruscos entre colores.
-- El texto debe tener buen contraste sobre su fondo: negro sobre amarillo o blanco, y blanco o amarillo sobre negro. Nunca blanco sobre amarillo ni amarillo sobre blanco.
-- Ten en cuenta el contraste también en las zonas de degradado: evita poner texto encima de la transición.
+- Hay páginas (secciones a pantalla completa) de un solo color: toda la sección es amarilla o blanca.
+- El negro es para el texto y los detalles: **ningún fondo de sección ni del pie es negro**, para que al hacer scroll la pantalla nunca se ponga negra.
+- Al cambiar de sección con el scroll, toda la pantalla se desvanece a la vez al color de la siguiente, y al revés al subir. No se usan franjas en degradado ni cortes bruscos entre colores. Se aplica a todas las páginas y componentes, también a los nuevos.
+- Para ello, envuelve las secciones en `ColorFade` (`src/components/layout/ColorFade.jsx`), con un color por sección y uno más para el pie, que es amarillo (la última sección también). Las secciones van sin color de fondo propio.
+- El texto debe tener buen contraste sobre su fondo: negro sobre amarillo o blanco, y blanco o amarillo sobre fotos y vídeos oscuros. Nunca blanco sobre amarillo ni amarillo sobre blanco.
+- Con el desvanecido, el texto hereda el color del fondo actual: no le pongas un color fijo a un texto que esté sobre el fondo de la sección. Sobre fotos y vídeos, en cambio, el color sí va fijo.
 
 ## Diseño responsive
 

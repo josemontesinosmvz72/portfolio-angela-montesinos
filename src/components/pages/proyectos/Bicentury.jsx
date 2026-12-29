@@ -1,4 +1,5 @@
 import BackLink from '../../BackLink'
+import ColorFade from '../../layout/ColorFade'
 import Section from '../../layout/Section'
 import ProjectVideo from '../../ProjectVideo'
 import Reveal from '../../Reveal'
@@ -30,11 +31,21 @@ const graphics = [
 const TITLE = 'text-4xl font-bold tracking-tight text-balance md:text-6xl'
 const TEXT = 'max-w-prose space-y-6 text-xl md:text-2xl'
 
+// El color de cada sección, en orden; el último es el del pie de página
+const COLORS = [
+  'bg-amarillo text-black',
+  'bg-white text-black',
+  'bg-amarillo text-black',
+  'bg-white text-black',
+  'bg-amarillo text-black',
+  'bg-amarillo text-black',
+]
+
 // Contenido de la página #/proyectos/bicentury
 function Bicentury() {
   return (
-    <>
-      <Section id="bicentury" color="bg-black text-white" fade="from-black to-amarillo">
+    <ColorFade colors={COLORS}>
+      <Section id="bicentury">
         <div className="flex min-h-[calc(100dvh-4rem)] w-full max-w-screen-2xl flex-col py-12">
           <h1 className="mt-8">
             <img
@@ -52,26 +63,26 @@ function Bicentury() {
                 alt="Presente imperfecto"
                 width="443"
                 height="150"
-                className="h-auto w-full motion-safe:animate-aparecer"
+                className="h-auto w-full brightness-0 motion-safe:animate-aparecer"
               />
               <img
                 src={`${ASSETS}/imperfecto.svg`}
                 alt=""
                 width="443"
                 height="150"
-                className="absolute inset-0 h-auto w-full motion-safe:animate-escribir"
+                className="absolute inset-0 h-auto w-full [filter:brightness(0)_drop-shadow(0_0_2px_white)_drop-shadow(0_0_2px_white)_drop-shadow(0_0_2px_white)] motion-safe:animate-escribir"
               />
             </div>
           </div>
         </div>
       </Section>
 
-      <Section id="bicentury-reto" color="bg-amarillo text-black" fade="from-amarillo to-black">
+      <Section id="bicentury-reto">
         <div className="grid w-full max-w-screen-2xl gap-10 py-12 lg:grid-cols-2 lg:gap-16">
           <h2 className={TITLE}>
             ¿Cómo conseguir que una nueva generación conecte con Bicentury?
             <Reveal as="span" className="mt-6 block leading-[1.35]">
-              <span className="bg-linear-to-r from-black to-black bg-[length:100%_4px] bg-bottom-left bg-no-repeat box-decoration-clone pb-1 transition-[background-size] delay-200 duration-1000 ease-salida motion-safe:group-data-[visible=false]/reveal:bg-[length:0%_4px]">
+              <span className="bg-linear-to-r from-current to-current bg-[length:100%_4px] bg-bottom-left bg-no-repeat box-decoration-clone pb-1 transition-[background-size] delay-200 duration-1000 ease-salida motion-safe:group-data-[visible=false]/reveal:bg-[length:0%_4px]">
                 Reivindicando lo imperfecto.
               </span>
             </Reveal>
@@ -89,7 +100,7 @@ function Bicentury() {
         </div>
       </Section>
 
-      <Section id="bicentury-concepto" color="bg-black text-white" fade="from-black to-white">
+      <Section id="bicentury-concepto">
         <div className="w-full max-w-screen-2xl space-y-16 py-12 md:space-y-24">
           <Reveal>
             <div className={ZOOM}>
@@ -101,7 +112,7 @@ function Bicentury() {
             </div>
           </Reveal>
           <Reveal className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <h2 className={`${TITLE} ${RISE} text-amarillo`}>Vive en presente imperfecto.</h2>
+            <h2 className={`${TITLE} ${RISE}`}>Vive en presente imperfecto.</h2>
             <div className={`${TEXT} ${RISE} delay-100`}>
               <p>
                 Un concepto que convierte un tiempo verbal en una actitud. La actitud de quien ha dejado de esperar para
@@ -126,7 +137,7 @@ function Bicentury() {
         </div>
       </Section>
 
-      <Section id="bicentury-graficas" color="bg-white text-black" fade="from-white to-amarillo">
+      <Section id="bicentury-graficas">
         <div className="w-full max-w-screen-2xl py-12">
           <p className={TEXT}>
             Las gráficas llevan esa actitud a la calle de forma directa y exagerada, rompiendo las reglas absurdas que
@@ -153,7 +164,7 @@ function Bicentury() {
         </div>
       </Section>
 
-      <Section id="bicentury-mundo-real" color="bg-amarillo text-black" fade="from-amarillo to-black">
+      <Section id="bicentury-mundo-real">
         <div className="w-full max-w-screen-2xl space-y-16 py-12 md:space-y-24">
           <div className={TEXT}>
             <p>Y llevamos esa idea al mundo real.</p>
@@ -172,7 +183,7 @@ function Bicentury() {
           <BackLink />
         </div>
       </Section>
-    </>
+    </ColorFade>
   )
 }
 
