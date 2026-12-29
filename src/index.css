@@ -2,15 +2,7 @@
 @import "@fontsource-variable/open-sans";
 @import "@fontsource-variable/open-sans/wght-italic.css";
 
-/* Anton: la letra de los carteles de Dacsa */
-@font-face {
-  font-family: "Anton";
-  src: url("./assets/fonts/anton-latin-400-normal.woff2") format("woff2");
-  font-display: swap;
-}
-
 @theme {
-  --font-cartel: "Anton", Impact, sans-serif;
   --font-sans: "Open Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --color-amarillo: #FFFD50;
   --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);

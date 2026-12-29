@@ -4,7 +4,7 @@ import RevealVideo from '../RevealVideo'
 // "working" marca lo que falta por sustituir: el texto y la foto
 function SobreMi() {
   return (
-    <Section id="sobre-mi" color="bg-white text-black" fade="from-white to-black">
+    <Section id="sobre-mi">
       <div className="w-full max-w-screen-2xl">
         <div className="grid min-h-[calc(100dvh-4rem)] content-center items-center justify-items-center gap-8 py-8 md:grid-cols-2 md:gap-12">
           <div className="text-center md:text-left">

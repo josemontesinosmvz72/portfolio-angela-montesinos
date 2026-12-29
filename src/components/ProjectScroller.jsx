@@ -75,9 +75,9 @@ function ProjectScroller({ projects }) {
 
       <div ref={stage} className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col">
         <div className="@container-size relative -mx-4 min-h-0 flex-1 overflow-clip md:-mx-8">
-          <h2 ref={title} className={`flex items-end justify-center text-4xl font-bold md:text-6xl ${CARD} ${PLACE}`}>
+          <h1 ref={title} className={`flex items-end justify-center text-4xl font-bold md:text-6xl ${CARD} ${PLACE}`}>
             Proyectos
-          </h2>
+          </h1>
           <ol ref={list}>
             {projects.map((project, index) => (
               <li key={project.slug} className={`scale-(--size) ${CARD} ${PLACE}`}>

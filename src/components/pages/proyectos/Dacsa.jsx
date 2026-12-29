@@ -1,18 +1,10 @@
+import BackgroundVideo from '../../BackgroundVideo'
 import BackLink from '../../BackLink'
-import FitLines from '../../FitLines'
 import SpotPlayer from '../../SpotPlayer'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/proyectos/dacsa`
 
-// Titulares compuestos como los carteles de la campaña: cada línea llena el ancho
-const QUESTION = ['¿Cómo introducir', 'Dacsa en', 'Madrid?']
-const ANSWER = ['- Pidiéndole matrimonio.']
-const SUMMER = ['Madrid y Valencia', 'llevan años viviendo', 'un amor de verano.']
-const PROPOSAL = ['¿Quieres casarte', 'conmigo?']
-const SERIES = ['Los que se pelean', 'se desean.']
-const ENDING = ['Porque después de', 'tantos veranos juntos,', 'quizá lo raro es', 'no formalizarlo…']
-
-// Los spots, en el orden en que se reproducen
+// Los spots, en el orden en que se reproducen; focus es lo que se ve de cada portada en su franja
 const spots = [
   { file: 'almorzar', focus: '26% 50%' },
   { file: 'aguas', focus: '50% 50%' },
@@ -24,90 +16,68 @@ const spots = [
   focus,
 }))
 
+// Cada ciudad entra por su lado y se juntan con el scroll
+const cities = [
+  { file: 'valencia', from: '-60%', alt: 'Valencia: un hombre mira el mar desde un muelle' },
+  { file: 'madrid', from: '60%', alt: 'Madrid: coches de noche frente al Palacio de Cibeles' },
+]
+
 const posters = [
   { file: 'cartel-verano', alt: 'Cartel de Arroz Dacsa: Lo nuestro no es solo un arroz de verano. Un campo verde bajo un cielo con nubes.' },
   { file: 'cartel-casa', alt: 'Cartel de Arroz Dacsa: Nada casa mejor que un arroz. Gaviotas volando en un cielo azul.' },
   { file: 'cartel-cocido', alt: 'Cartel de Arroz Dacsa: Un amor muy cocido. Espigas sobre una tierra seca y agrietada.' },
 ]
 
-const GUTTER = 'px-4 md:px-6 2xl:px-8'
-const CARTEL = 'font-cartel font-normal uppercase'
-const TEXT = 'text-xl leading-snug font-medium tracking-tight text-pretty md:text-[clamp(1.375rem,1.9vw,3rem)] md:leading-[1.3]'
-
-// Titular que llena de lado a lado el hueco en el que está
-function Headline({ as: Tag = 'h2', lines, className = '' }) {
-  return (
-    <Tag className={`@container ${CARTEL} ${className}`}>
-      <FitLines lines={lines} leading="leading-[1.12]" />
-    </Tag>
-  )
-}
+const GUTTER = 'px-4 md:px-8'
+const TITLE = 'text-[1.75rem] leading-[1.2] font-bold tracking-tight text-balance md:text-4xl md:leading-[1.15] 2xl:text-5xl 2xl:leading-[1.15]'
+const TEXT = 'text-lg leading-relaxed text-pretty md:text-xl md:leading-relaxed 2xl:text-2xl 2xl:leading-relaxed'
 
 function Fade({ className }) {
   return <div aria-hidden="true" className={`h-32 bg-linear-to-b md:h-48 ${className}`} />
 }
 
-// Contenido de la página #/proyectos/dacsa. Todo va de borde a borde de la pantalla
+// Contenido de la página #/proyectos/dacsa.
+// Las imágenes y los vídeos llenan la pantalla de borde a borde; el texto acompaña
 function Dacsa() {
   return (
     <>
-      <section className="flex min-h-dvh flex-col bg-amarillo pt-16 text-black">
-        <div className="flex grow flex-col lg:flex-row">
-          {/* El ancho también depende del alto, para que quepa entero en pantallas bajas o ultrawide */}
-          <div className={`flex flex-col justify-between gap-6 py-5 lg:w-[min(54vw,calc((100dvh-12vw-14rem)*1.3))] lg:min-w-96 lg:shrink-0 lg:py-6 ${GUTTER}`}>
-            <h1>
-              <img src={`${ASSETS}/logo.webp`} alt="Dacsa" width="428" height="259" className="h-auto w-32 md:w-36 2xl:w-44" />
-            </h1>
-            <Headline lines={QUESTION} />
+      <section className="flex min-h-dvh flex-col bg-black pt-16 text-white">
+        <div className="relative flex grow flex-col justify-between gap-40 overflow-clip">
+          <BackgroundVideo src={`${ASSETS}/portada.mp4`} poster={`${ASSETS}/portada.webp`} />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-black via-black/70 to-transparent" />
+          <h1 className={`relative pt-4 md:pt-6 ${GUTTER}`}>
+            <img src={`${ASSETS}/logo.webp`} alt="Dacsa" width="428" height="259" className="h-auto w-28 md:w-36 2xl:w-44" />
+          </h1>
+          <div className={`relative flex flex-col gap-3 pb-8 md:flex-row md:items-end md:justify-between md:gap-10 md:pb-10 ${TITLE} ${GUTTER}`}>
+            <h2>¿Cómo introducir Dacsa en Madrid?</h2>
+            <p className="text-amarillo">- Pidiéndole matrimonio.</p>
           </div>
-          <div className="relative min-h-72 grow">
-            <img
-              src={`${ASSETS}/pareja-mar.webp`}
-              alt="Una pareja entra en el mar al atardecer"
-              width="1908"
-              height="1080"
-              fetchPriority="high"
-              className="absolute inset-0 size-full object-cover object-[32%_50%]"
-            />
-          </div>
-        </div>
-        <div className={`bg-black pt-3 pb-1 text-amarillo md:pt-[1.5vw] md:pb-0 ${GUTTER}`}>
-          <Headline as="p" lines={ANSWER} />
         </div>
       </section>
-      <Fade className="from-black to-white" />
 
-      <section className={`flex flex-col justify-between gap-10 bg-white py-8 text-black md:gap-12 lg:min-h-dvh ${GUTTER}`}>
-        <Headline lines={SUMMER} />
-        <div className={`grid gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.15fr_1fr_auto] ${TEXT}`}>
-          <p>
+      <section className="bg-black text-white">
+        <div className={`grid gap-8 pt-12 pb-20 md:grid-cols-2 md:gap-x-12 md:pt-20 md:pb-28 lg:grid-cols-3 xl:gap-x-20 ${GUTTER}`}>
+          <h2 className={`md:col-span-2 lg:col-span-1 ${TITLE}`}>
+            Madrid y Valencia llevan años viviendo un amor de verano.
+          </h2>
+          <p className={TEXT}>
             Cada verano, millones de madrileños vuelven a Valencia buscando playa, sol, arroz, sobremesas y esa forma
             mediterránea de vivir las cosas un poco más despacio. La conexión emocional ya existe mucho antes de que
             Dacsa diga nada.
           </p>
-          <p>
-            Por eso, si Dacsa representa la esencia valenciana, entonces no llega a Madrid para presentarse. Llega para
-            formalizar una relación que es de hace años.
-          </p>
-          <p className={`self-end text-[clamp(4rem,20vw,7rem)] leading-[1.12] tracking-normal md:col-span-2 md:text-[11vw] lg:col-span-1 lg:text-[6.4vw] ${CARTEL}`}>
-            Así nace <br className="md:max-lg:hidden" />
-            La Pedida.
-          </p>
+          <div className={`space-y-6 ${TEXT}`}>
+            <p>
+              Por eso, si Dacsa representa la esencia valenciana, entonces no llega a Madrid para presentarse. Llega
+              para formalizar una relación que es de hace años.
+            </p>
+            <p>
+              Así nace <strong className="font-bold">La Pedida.</strong>
+            </p>
+          </div>
         </div>
-      </section>
-      <Fade className="from-white to-black" />
 
-      <section className="bg-black text-white">
-        <div className={`flex flex-col justify-center gap-4 pt-16 pb-20 lg:min-h-[calc(100dvh-4rem)] lg:py-8 ${GUTTER}`}>
-          <p className={TEXT}>Una campaña donde Dacsa le pregunta a Madrid:</p>
-          <Headline lines={PROPOSAL} className="text-amarillo" />
-        </div>
-        {/* Valencia y Madrid llegan cada una por su lado y se juntan con el scroll */}
-        <div className="flex h-[70dvh] overflow-clip lg:h-dvh">
-          {[
-            { file: 'valencia', from: '-60%', alt: 'Valencia: un hombre mira el mar desde un muelle al amanecer' },
-            { file: 'madrid', from: '60%', alt: 'Madrid: coches de noche frente al Palacio de Cibeles' },
-          ].map(({ file, from, alt }) => (
+        <div className="relative flex h-[80dvh] overflow-clip lg:h-dvh">
+          {cities.map(({ file, from, alt }) => (
             <img
               key={file}
               src={`${ASSETS}/${file}.webp`}
@@ -115,44 +85,48 @@ function Dacsa() {
               width="1908"
               height="1080"
               loading="lazy"
-              className="h-full w-1/2 object-cover acercar-con-scroll"
+              className="acercar-con-scroll h-full w-1/2 object-cover"
               style={{ '--desde': from }}
             />
           ))}
+          <div className={`absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/45 text-center ${GUTTER}`}>
+            <p className={TEXT}>Una campaña donde Dacsa le pregunta a Madrid:</p>
+            <h2 className="text-4xl leading-tight font-bold tracking-tight text-balance italic md:text-6xl 2xl:text-7xl">
+              ¿Quieres casarte conmigo?
+            </h2>
+          </div>
         </div>
       </section>
 
-      <section className="flex flex-col bg-amarillo text-black md:flex-row lg:min-h-dvh">
-        <div className={`flex flex-col justify-between gap-10 py-10 md:w-1/2 md:py-12 ${GUTTER}`}>
-          <p className="text-[clamp(2rem,9vw,3.5rem)] leading-[1.1] font-bold tracking-tighter text-pretty md:text-[clamp(2.25rem,4.3vw,8rem)] md:leading-[1.08]">
+      <section className="grid bg-amarillo text-black md:grid-cols-2 lg:grid-cols-[3fr_2fr]">
+        <img
+          src={`${ASSETS}/arroz.webp`}
+          alt="Unas manos con anillo pelan una gamba sobre un plato de arroz"
+          width="1908"
+          height="1080"
+          loading="lazy"
+          className="aspect-4/3 size-full object-cover object-[35%_50%] md:aspect-auto md:min-h-[32rem] lg:h-[85dvh]"
+        />
+        <div className={`flex flex-col justify-center gap-6 py-12 md:gap-8 lg:px-12 xl:px-16 ${GUTTER}`}>
+          <h2 className={TITLE}>
             Y sí, quiere bodorrio, ya que ahí el arroz también es símbolo de unión y prosperidad.
-          </p>
+          </h2>
           <p className={TEXT}>
             Igual que una boda, la campaña simboliza el paso de una relación de verano a una relación cotidiana, lo que
             refleja que Dacsa no quiere quedarse solo con los veranos madrileños en Valencia, sino que quiere formar
             parte de su día a día.
           </p>
         </div>
-        <div className="relative min-h-80 grow md:w-1/2">
-          <img
-            src={`${ASSETS}/arroz.webp`}
-            alt="Unas manos con anillo pelan una gamba sobre un plato de arroz"
-            width="1908"
-            height="1080"
-            loading="lazy"
-            className="absolute inset-0 size-full object-cover object-[30%_50%]"
-          />
-        </div>
       </section>
       <Fade className="from-amarillo to-white" />
 
       <section className="bg-white text-black">
-        <div className={`grid gap-6 pb-8 md:grid-cols-[2fr_1fr] md:items-end md:gap-10 md:pb-12 ${GUTTER}`}>
+        <div className={`grid gap-5 pt-4 pb-10 md:grid-cols-2 md:items-end md:gap-12 md:pb-14 ${GUTTER}`}>
           <h2>
             <span className={`block ${TEXT}`}>Miniserie de spots:</span>
-            <Headline as="span" lines={SERIES} className="block" />
+            <em className={`block ${TITLE}`}>Los que se pelean se desean.</em>
           </h2>
-          <p className={`md:pb-4 ${TEXT}`}>
+          <p className={TEXT}>
             Tres spots cortos que muestran esa relación amor-odio tan reconocible entre Madrid y Valencia. Pequeños
             diarios de verano de esos roces culturales que al final son los que enamoran.
           </p>
@@ -161,7 +135,7 @@ function Dacsa() {
       </section>
       <Fade className="from-white to-black" />
 
-      <section className="bg-black text-amarillo">
+      <section className="bg-black text-white">
         <ul className="grid md:grid-cols-3">
           {posters.map(({ file, alt }) => (
             <li key={file}>
@@ -178,9 +152,11 @@ function Dacsa() {
             </li>
           ))}
         </ul>
-        <div className={`flex flex-col justify-between gap-16 pt-20 pb-6 lg:min-h-dvh lg:gap-10 ${GUTTER}`}>
-          <Headline as="p" lines={ENDING} />
-          <div className="text-white">
+        <div className={`flex flex-col gap-10 py-14 md:flex-row md:items-end md:justify-between md:py-20 ${GUTTER}`}>
+          <p className={`max-w-[24em] text-amarillo ${TITLE}`}>
+            Porque después de tantos veranos juntos, quizá lo raro es no formalizarlo…
+          </p>
+          <div className="shrink-0">
             <BackLink />
           </div>
         </div>

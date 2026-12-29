@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 
 // Titular en el que cada línea crece hasta ocupar todo el ancho.
 // Necesita estar dentro de un elemento con la clase @container
-function FitLines({ lines, leading = 'leading-[1.05]' }) {
+function FitLines({ lines }) {
   const ref = useRef(null)
 
   useLayoutEffect(() => {
@@ -25,7 +25,7 @@ function FitLines({ lines, leading = 'leading-[1.05]' }) {
   return (
     <span ref={ref} className="block">
       {lines.map((line) => (
-        <span key={line} className={`block w-fit whitespace-nowrap ${leading}`}>
+        <span key={line} className="block w-fit leading-[1.05] whitespace-nowrap">
           {line}{' '}
         </span>
       ))}
