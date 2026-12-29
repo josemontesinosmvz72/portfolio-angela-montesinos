@@ -2,15 +2,19 @@ import Footer from './components/layout/Footer'
 import Navbar from './components/layout/Navbar'
 import Sections from './components/layout/Sections'
 import ProjectPage from './components/pages/ProjectPage'
-import useProjectRoute from './lib/useProjectRoute'
+import Proyectos from './components/pages/Proyectos'
+import useRoute from './lib/useRoute'
 
 function App() {
-  const project = useProjectRoute()
+  const { page, project } = useRoute()
 
   return (
     <>
-      <Navbar onProjectPage={project !== null} />
-      {project ? <ProjectPage project={project} /> : <Sections />}
+      {/* La lista y cada proyecto cuentan como «Proyectos» en el menú */}
+      <Navbar onProjectPage={page !== 'portada'} />
+      {page === 'portada' && <Sections />}
+      {page === 'proyectos' && <Proyectos />}
+      {page === 'proyecto' && <ProjectPage project={project} />}
       <Footer />
     </>
   )
