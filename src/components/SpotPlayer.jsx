@@ -1,18 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Miniserie: un vídeo grande y una miniatura por spot. Al acabar uno, empieza el siguiente.
-// spots: [{ name, src, poster }]
+// Miniserie a todo el ancho: los spots se reparten la pantalla y, al elegir uno,
+// su vídeo se abre desde su franja hasta ocuparla entera. Al acabar, sigue el siguiente.
+// spots: [{ name, src, poster, focus }]; focus es la parte de la portada que se ve en la franja
 function SpotPlayer({ title, spots }) {
   const videoRef = useRef(null)
-  const playNext = useRef(false)
-  const [current, setCurrent] = useState(0)
-  const { name, src, poster } = spots[current]
+  const [current, setCurrent] = useState(null)
+  // Franja desde la que se abre el vídeo la primera vez
+  const [origin, setOrigin] = useState(0)
 
-  // El vídeo cambia de src sin desmontarse, así no se sale de la pantalla completa
+  // Al cambiar de src no se desmonta el vídeo, así no se sale de la pantalla completa
   useEffect(() => {
-    if (!playNext.current) return
-    playNext.current = false
-    videoRef.current.play().catch(() => {})
+    if (current !== null) videoRef.current.play().catch(() => {})
   }, [current])
 
   const play = (index) => {
@@ -20,49 +19,64 @@ function SpotPlayer({ title, spots }) {
       videoRef.current.play().catch(() => {})
       return
     }
-    playNext.current = true
+    if (current === null) setOrigin(index)
     setCurrent(index)
   }
 
+  const slice = 100 / spots.length
+
   return (
-    <div>
-      <video
-        ref={videoRef}
-        src={src}
-        poster={poster}
-        aria-label={`${title}: ${name}`}
-        width="1920"
-        height="1080"
-        className="aspect-video h-auto w-full rounded-2xl bg-black md:rounded-3xl"
-        controls
-        playsInline
-        preload="none"
-        onEnded={() => current < spots.length - 1 && play(current + 1)}
-      />
-      <ul className="mt-6 grid grid-cols-3 gap-3 md:mt-10 md:gap-8">
-        {spots.map((spot, index) => (
-          <li key={spot.src}>
+    <div className="@container relative w-full">
+      <ul className="flex">
+        {spots.map(({ name, src, poster, focus }, index) => (
+          <li key={src} className="min-w-0 flex-1">
             <button
               type="button"
-              aria-current={index === current ? 'true' : undefined}
+              aria-pressed={index === current}
               onClick={() => play(index)}
-              className="group block w-full cursor-pointer rounded-2xl text-center text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current md:text-2xl"
+              className="group block w-full cursor-pointer touch-manipulation focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-black"
             >
-              <span className="block rounded-[50%] border-3 border-transparent p-1 transition-colors duration-300 group-hover:border-current group-aria-[current]:border-current md:border-4 md:p-2">
+              <span className="block h-[56.25cqw] overflow-hidden bg-black">
                 <img
-                  src={spot.poster}
+                  src={poster}
                   alt=""
                   width="1920"
                   height="1080"
                   loading="lazy"
-                  className="aspect-[1.65] h-auto w-full rounded-[50%] object-cover"
+                  style={{ objectPosition: focus }}
+                  className="size-full object-cover transition-transform duration-300 ease-salida motion-safe:group-hover:scale-[1.03]"
                 />
               </span>
-              <span className="mt-2 block md:mt-3">{spot.name}</span>
+              <span className="flex items-center justify-center gap-[0.4em] bg-white py-3 font-cartel text-2xl text-black uppercase transition-colors duration-150 group-hover:bg-amarillo group-aria-pressed:bg-black group-aria-pressed:text-amarillo md:py-5 md:text-[clamp(2rem,3.4vw,5rem)] md:leading-none">
+                <svg viewBox="0 0 10 12" aria-hidden="true" className="h-[0.6em] w-auto fill-current">
+                  <path d="M0 0l10 6-10 6z" />
+                </svg>
+                <span>
+                  <span className="sr-only">Ver </span>
+                  {name}
+                </span>
+              </span>
             </button>
           </li>
         ))}
       </ul>
+
+      {current !== null && (
+        <video
+          ref={videoRef}
+          src={spots[current].src}
+          poster={spots[current].poster}
+          aria-label={`${title}: ${spots[current].name}`}
+          width="1920"
+          height="1080"
+          className="absolute inset-x-0 top-0 h-[56.25cqw] w-full bg-black [clip-path:inset(0)] motion-safe:transition-[clip-path] motion-safe:duration-500 motion-safe:ease-salida motion-safe:starting:[clip-path:var(--franja)]"
+          style={{ '--franja': `inset(0 ${100 - slice * (origin + 1)}% 0 ${slice * origin}%)` }}
+          controls
+          playsInline
+          preload="none"
+          onEnded={() => current < spots.length - 1 && play(current + 1)}
+        />
+      )}
     </div>
   )
 }
