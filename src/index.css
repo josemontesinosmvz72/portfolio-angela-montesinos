@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/open-sans";
+@import "@fontsource-variable/open-sans/wght-italic.css";
 
 @theme {
   --font-sans: "Open Sans Variable", ui-sans-serif, system-ui, sans-serif;

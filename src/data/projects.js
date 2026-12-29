@@ -30,6 +30,7 @@ export const projects = [
     slug: 'dacsa',
     name: 'Dacsa',
     Content: Dacsa,
+    fullPage: true,
     image: null,
   },
   {
