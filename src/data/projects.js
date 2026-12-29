@@ -31,24 +31,24 @@ export const projects = [
     name: 'Dacsa',
     Content: Dacsa,
     fullPage: true,
-    image: null,
+    image: 'assets/proyectos/dacsa/dacsa-proyect-logo.gif',
   },
   {
     slug: 'la-fede-exterior',
     name: 'La fede exterior',
     Content: LaFedeExterior,
-    image: null,
+    image: 'assets/proyectos/fede-exterior/publi-la-fede-exterior.gif',
   },
   {
     slug: 'brambas',
     name: 'Brambas',
     Content: Brambas,
-    image: null,
+    image: 'assets/proyectos/brambas/brambas-project-logo.gif',
   },
   {
     slug: 'movistar-x-humanidad',
     name: 'Movistar x Humanidad',
     Content: MovistarXHumanidad,
-    image: null,
+    image: 'assets/proyectos/movistar-x-humansdad/movistar-x-humansdid-project-logo.jpg'
   },
 ]

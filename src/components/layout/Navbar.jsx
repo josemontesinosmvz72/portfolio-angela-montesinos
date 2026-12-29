@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import LiquidText from '../LiquidText'
 
 const sections = [
   { id: 'inicio', label: 'Inicio' },
@@ -49,9 +50,21 @@ function Navbar({ onProjectPage }) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-black text-white">
-      <nav aria-label="Principal" className="px-4 md:px-2">
-        <div className="flex h-16 items-center justify-between md:justify-end">
-          <span aria-hidden="true" className="text-lg font-medium tracking-tight text-amarillo md:hidden">
+      <nav aria-label="Principal" className="px-4 md:pr-2 md:pl-8">
+        <div className="flex h-16 items-center justify-between gap-3">
+          {/* Nombre en escalón, como el titular de la portada; se estira con el ratón */}
+          <a
+            href="#inicio"
+            className="shrink-0 rounded-sm text-[1.375rem] leading-none font-extrabold tracking-[-0.045em] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amarillo lg:text-2xl lg:leading-none"
+            onClick={() => setOpen(false)}
+          >
+            <LiquidText>
+              <span className="block text-amarillo">Ángela{' '}</span>
+              <span className="block pl-[1.1em]">Montesinos</span>
+            </LiquidText>
+          </a>
+
+          <span aria-hidden="true" className="ml-auto text-base font-medium tracking-tight text-amarillo md:hidden">
             {activeLabel}
           </span>
 
