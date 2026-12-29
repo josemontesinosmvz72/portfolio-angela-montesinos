@@ -15,7 +15,7 @@ const words = [
 
 function Inicio() {
   return (
-    <Section id="inicio" color="bg-amarillo text-black" fade="from-amarillo to-white">
+    <Section id="inicio" color="text-black">
       <div className={`relative h-[7.1em] w-[9.35em] shrink-0 ${FONT_SIZE}`}>
         <div className="absolute top-[1.73em] left-[2.93em] h-[4.25em] w-[3.74em] overflow-hidden bg-white">
           <img

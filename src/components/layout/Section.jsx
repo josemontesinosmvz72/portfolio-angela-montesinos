@@ -1,4 +1,5 @@
-// Sección a pantalla completa de un color, con su degradado hacia la siguiente
+// Sección a pantalla completa de un color, con su degradado hacia la siguiente.
+// Dentro de ColorFade el fondo lo pone él, y color solo lleva el del texto
 function Section({ id, color, fade, children }) {
   return (
     <>
