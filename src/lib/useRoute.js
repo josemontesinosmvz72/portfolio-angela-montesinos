@@ -3,16 +3,17 @@ import { projects } from '../data/projects'
 
 const TITLE = 'Portfolio Angela'
 const HOME = { page: 'portada', title: TITLE }
-const PROJECTS = new Map(
-  projects.map((project) => [
+const PAGES = new Map([
+  ['#/personal', { page: 'personal', title: `Personal · ${TITLE}` }],
+  ...projects.map((project) => [
     `#/proyectos/${project.slug}`,
     { page: 'proyecto', project, title: `${project.name} · ${TITLE}` },
   ]),
-)
+])
 
-// #/proyectos/<slug> es un proyecto y lo demás, la portada
+// #/personal y #/proyectos/<slug> tienen página propia; lo demás es la portada
 function getRoute() {
-  return PROJECTS.get(window.location.hash) ?? HOME
+  return PAGES.get(window.location.hash) ?? HOME
 }
 
 // Devuelve la página de la dirección actual y coloca el scroll al cambiar de una a otra

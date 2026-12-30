@@ -24,14 +24,14 @@ export const projects = [
     name: "Papa John's",
     Content: PapaJohns,
     fullPage: true,
-    image: 'assets/proyectos/papa-jhons/videocase-portada.jpg',
+    image: 'assets/proyectos/papa-jhons/papajhons-project-logo.gif',
   },
   {
     slug: 'dacsa',
     name: 'Dacsa',
     Content: Dacsa,
     fullPage: true,
-    image: 'assets/proyectos/dacsa/dacsa-proyect-logo.gif',
+    image: 'assets/proyectos/dacsa/dacsa-project-logo.gif',
   },
   {
     slug: 'la-fede-exterior',

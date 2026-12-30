@@ -1,6 +1,4 @@
-import Contacto from '../pages/inicio/Contacto'
 import Inicio from '../pages/inicio/Inicio'
-import Personal from '../pages/inicio/Personal'
 import Proyectos from '../pages/inicio/Proyectos'
 import SobreMi from '../pages/inicio/SobreMi'
 import ColorFade from './ColorFade'
@@ -12,7 +10,6 @@ const COLORS = [
   'bg-[#C1C6CC] text-black',
   'bg-white text-black',
   'bg-amarillo text-black',
-  'bg-amarillo text-black',
 ]
 
 function Sections() {
@@ -22,8 +19,6 @@ function Sections() {
         <Inicio />
         <SobreMi />
         <Proyectos />
-        <Personal />
-        <Contacto />
       </ColorFade>
     </main>
   )

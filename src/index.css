@@ -79,3 +79,58 @@
     }
   }
 }
+
+/* Animaciones que avanzan con el scroll a lo largo de una sección .recorrido.
+   Cada elemento marca su tramo con animation-range. Donde no se puede, o si se pide
+   menos movimiento, la sección mide una pantalla y todo se ve desde el principio */
+@utility subrayar {
+  background: linear-gradient(var(--color-amarillo), var(--color-amarillo)) left 85% / 100% 45% no-repeat;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .recorrido {
+      height: 220dvh;
+      view-timeline-name: --recorrido;
+    }
+
+    .encender,
+    .subrayar,
+    .brotar {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --recorrido;
+    }
+
+    .encender {
+      animation-name: encender;
+    }
+
+    .subrayar {
+      animation-name: subrayar;
+    }
+
+    .brotar {
+      animation-name: brotar;
+    }
+  }
+}
+
+@keyframes encender {
+  from {
+    opacity: 0.12;
+  }
+}
+
+@keyframes subrayar {
+  from {
+    background-size: 0% 45%;
+  }
+}
+
+@keyframes brotar {
+  from {
+    opacity: 0;
+    transform: translateY(3rem) scale(0.92) rotate(-6deg);
+  }
+}
