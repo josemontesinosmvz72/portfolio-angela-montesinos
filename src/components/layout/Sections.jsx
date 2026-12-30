@@ -8,7 +8,6 @@ const COLORS = [
   'bg-amarillo text-black',
   'bg-white text-black',
   'bg-[#C1C6CC] text-black',
-  'bg-white text-black',
   'bg-amarillo text-black',
 ]
 
