@@ -22,6 +22,11 @@ Los colores principales son **amarillo, blanco y negro**.
 - El texto debe tener buen contraste sobre su fondo: negro sobre amarillo o blanco, y blanco o amarillo sobre fotos y vídeos oscuros. Nunca blanco sobre amarillo ni amarillo sobre blanco.
 - Con el desvanecido, el texto hereda el color del fondo actual: no le pongas un color fijo a un texto que esté sobre el fondo de la sección. Sobre fotos y vídeos, en cambio, el color sí va fijo.
 
+## Tipografía
+
+- Todo el texto lleva el mismo interletrado: `tracking-[-0.095em]`. Se aplica a todas las páginas y componentes, también a los nuevos.
+- No uses `tracking-tight`, `tracking-tighter` ni otros valores.
+
 ## Diseño responsive
 
 El proyecto debe verse bien en móvil y en PC, incluidos todos los tamaños de monitor.

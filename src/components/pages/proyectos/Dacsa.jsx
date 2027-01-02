@@ -30,7 +30,7 @@ const posters = [
 ]
 
 const GUTTER = 'px-4 md:px-8'
-const TITLE = 'text-[1.75rem] leading-[1.2] font-bold tracking-tight text-balance md:text-4xl md:leading-[1.15] 2xl:text-5xl 2xl:leading-[1.15]'
+const TITLE = 'text-[1.75rem] leading-[1.2] font-bold tracking-[-0.095em] text-balance md:text-4xl md:leading-[1.15] 2xl:text-5xl 2xl:leading-[1.15]'
 const TEXT = 'text-lg leading-relaxed text-pretty md:text-xl md:leading-relaxed 2xl:text-2xl 2xl:leading-relaxed'
 
 // El color de cada sección, en orden; el último es el del pie de página
@@ -98,7 +98,7 @@ function Dacsa() {
           ))}
           <div className={`absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/45 text-center text-white ${GUTTER}`}>
             <p className={TEXT}>Una campaña donde Dacsa le pregunta a Madrid:</p>
-            <h2 className="text-4xl leading-tight font-bold tracking-tight text-balance italic md:text-6xl 2xl:text-7xl">
+            <h2 className="text-4xl leading-tight font-bold tracking-[-0.095em] text-balance italic md:text-6xl 2xl:text-7xl">
               ¿Quieres casarte conmigo?
             </h2>
           </div>

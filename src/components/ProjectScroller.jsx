@@ -94,7 +94,7 @@ function ProjectScroller({ projects }) {
                 type="button"
                 aria-current={active === index ? 'true' : undefined}
                 onClick={() => goTo(slug)}
-                className="block h-6 origin-left cursor-pointer text-sm font-medium tracking-tight whitespace-nowrap text-neutral-600 transition duration-300 ease-salida hover:text-black focus-visible:outline-2 focus-visible:outline-black aria-[current]:scale-(--grow) aria-[current]:font-extrabold aria-[current]:text-black motion-reduce:transition-none sm:text-xs md:text-base 2xl:text-base uppercase"
+                className="block h-6 origin-left cursor-pointer text-sm font-medium tracking-[-0.095em] whitespace-nowrap text-black/30 transition duration-300 ease-salida hover:text-black focus-visible:outline-2 focus-visible:outline-black aria-[current]:scale-(--grow) aria-[current]:font-extrabold aria-[current]:text-black motion-reduce:transition-none sm:text-xs md:text-base 2xl:text-base uppercase"
               >
                 {name}
               </button>

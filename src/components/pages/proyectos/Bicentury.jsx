@@ -28,7 +28,7 @@ const graphics = [
   },
 ]
 
-const TITLE = 'text-4xl font-bold tracking-tight text-balance md:text-6xl'
+const TITLE = 'text-4xl font-bold tracking-[-0.095em] text-balance md:text-6xl'
 const TEXT = 'max-w-prose space-y-6 text-xl md:text-2xl'
 
 // El color de cada sección, en orden; el último es el del pie de página

@@ -24,9 +24,9 @@ const ENDING = ['Después de 10 años,', 'solo hacía falta', 'apagar las luces,
 const COUNTDOWN = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 
 const CONTENT = '@container w-full max-w-[112rem] py-8 md:py-12'
-const TITLE = 'font-bold tracking-tighter'
-const INTRO = 'text-[clamp(1.75rem,8.5vw,2.25rem)] leading-[1.15] font-bold tracking-tight md:text-5xl md:leading-[1.15] xl:text-6xl xl:leading-[1.15]'
-const TEXT = 'text-2xl leading-snug font-medium tracking-tight md:text-3xl xl:text-4xl xl:leading-snug'
+const TITLE = 'font-bold tracking-[-0.095em]'
+const INTRO = 'text-[clamp(1.75rem,8.5vw,2.25rem)] leading-[1.15] font-bold tracking-[-0.095em] md:text-5xl md:leading-[1.15] xl:text-6xl xl:leading-[1.15]'
+const TEXT = 'text-2xl leading-snug font-medium tracking-[-0.095em] md:text-3xl xl:text-4xl xl:leading-snug'
 
 // El color de cada sección, en orden; el último es el del pie de página
 const COLORS = [
@@ -146,7 +146,7 @@ function PapaJohns() {
           </h2>
           {/* Empiezan todos encendidos y se van apagando en orden */}
           <Reveal>
-            <div aria-hidden="true" className="flex justify-between text-[8cqw] leading-none font-bold tracking-tighter">
+            <div aria-hidden="true" className="flex justify-between text-[8cqw] leading-none font-bold tracking-[-0.095em]">
               {COUNTDOWN.map((number, index) => (
                 <span
                   key={number}

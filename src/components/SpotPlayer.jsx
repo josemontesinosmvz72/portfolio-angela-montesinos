@@ -47,7 +47,7 @@ function SpotPlayer({ title, spots }) {
                   className="size-full object-cover transition-transform duration-300 ease-salida motion-safe:group-hover:scale-[1.03]"
                 />
               </span>
-              <span className="flex items-center justify-center gap-[0.5em] bg-white py-3 text-base font-bold tracking-tight text-black transition-colors duration-150 group-hover:bg-amarillo group-aria-pressed:bg-black group-aria-pressed:text-amarillo md:py-4 md:text-xl">
+              <span className="flex items-center justify-center gap-[0.5em] bg-white py-3 text-base font-bold tracking-[-0.095em] text-black transition-colors duration-150 group-hover:bg-amarillo group-aria-pressed:bg-black group-aria-pressed:text-amarillo md:py-4 md:text-xl">
                 <svg viewBox="0 0 10 12" aria-hidden="true" className="h-[0.6em] w-auto fill-current">
                   <path d="M0 0l10 6-10 6z" />
                 </svg>

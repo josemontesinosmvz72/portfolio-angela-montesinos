@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-// Vídeo que entra desde la derecha al ritmo del scroll y solo se reproduce mientras se ve
+// Vídeo que sube con el scroll, tapa un rato el texto de su .escena y se va. Solo se reproduce mientras se ve
 function ScrollVideo({ src, label }) {
   const videoRef = useRef(null)
 
@@ -27,8 +27,12 @@ function ScrollVideo({ src, label }) {
   }, [])
 
   return (
-    // El tramo termina antes de que el vídeo llegue al centro, para que ya esté colocado
-    <div className="acercar-con-scroll w-full [--desde:100vw]" style={{ animationRange: 'entry 0% cover 30%' }}>
+    // El tramo deja un margen al principio para leer y otro al final con el texto otra vez a la vista.
+    // El ancho se limita también por el alto, para que quepa en pantallas bajas
+    <div
+      className="tapar relative mx-auto w-full max-w-[min(72rem,calc((100dvh-6rem)*2272/1080))]"
+      style={{ animationRange: 'contain 5% contain 90%' }}
+    >
       <video
         ref={videoRef}
         src={src}

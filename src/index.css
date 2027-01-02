@@ -2,6 +2,14 @@
 @import "@fontsource-variable/open-sans";
 @import "@fontsource-variable/open-sans/wght-italic.css";
 
+/* El mismo puntero en toda la web, también sobre enlaces y botones.
+   Los dos números son la punta de la flecha */
+*,
+*::before,
+*::after {
+  cursor: url("/assets/cursor.svg") 6 3, auto !important;
+}
+
 @theme {
   --font-sans: "Open Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --color-amarillo: #FFFD50;
@@ -90,13 +98,31 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .recorrido {
-      height: 220dvh;
+      height: 340dvh;
       view-timeline-name: --recorrido;
+    }
+
+    /* La pantalla se queda quieta mientras se recorre la sección, con sus
+       hijos apilados en el mismo sitio */
+    .escena {
+      position: sticky;
+      top: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      height: 100dvh;
+      overflow: clip;
+    }
+
+    .escena > * {
+      grid-area: 1 / 1;
+      align-self: center;
     }
 
     .encender,
     .subrayar,
-    .brotar {
+    .brotar,
+    .tapar {
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: --recorrido;
@@ -113,6 +139,47 @@
     .brotar {
       animation-name: brotar;
     }
+
+    .tapar {
+      animation-name: tapar;
+    }
+
+    /* El contenido del pie aparece y se centra mientras el pie entra en pantalla */
+    .pie {
+      view-timeline-name: --pie;
+    }
+
+    .asomar {
+      animation: asomar linear both;
+      animation-timeline: --pie;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+/* Sube más despacio que lo anterior, sin llegar a pisarlo */
+@keyframes asomar {
+  from {
+    opacity: 0;
+    transform: translateY(-15dvh);
+  }
+  75% {
+    opacity: 1;
+  }
+}
+
+/* Sube desde debajo de la pantalla, se queda tapando lo anterior y sigue
+   hacia arriba hasta dejarlo otra vez a la vista */
+@keyframes tapar {
+  from {
+    transform: translateY(100dvh);
+  }
+  35%,
+  65% {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100dvh);
   }
 }
 

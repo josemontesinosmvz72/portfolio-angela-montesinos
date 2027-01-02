@@ -5,13 +5,14 @@ const TITLE = 'Portfolio Angela'
 const HOME = { page: 'portada', title: TITLE }
 const PAGES = new Map([
   ['#/personal', { page: 'personal', title: `Personal · ${TITLE}` }],
+  ['#/proyectos', { page: 'proyectos', title: `Proyectos · ${TITLE}` }],
   ...projects.map((project) => [
     `#/proyectos/${project.slug}`,
     { page: 'proyecto', project, title: `${project.name} · ${TITLE}` },
   ]),
 ])
 
-// #/personal y #/proyectos/<slug> tienen página propia; lo demás es la portada
+// #/personal, #/proyectos y #/proyectos/<slug> tienen página propia; lo demás es la portada
 function getRoute() {
   return PAGES.get(window.location.hash) ?? HOME
 }
@@ -36,10 +37,8 @@ function useRoute() {
 
     // En la portada, ir a la sección pedida; al volver a la lista, al proyecto que se estaba viendo
     let target = null
-    if (route === HOME) {
-      target = window.location.hash.slice(1)
-      if (target === 'proyectos' && from.project) target = `proyecto-${from.project.slug}`
-    }
+    if (route === HOME) target = window.location.hash.slice(1)
+    else if (route.page === 'proyectos' && from.project) target = `proyecto-${from.project.slug}`
 
     const element = target && document.getElementById(target)
     if (element) element.scrollIntoView({ behavior: 'instant' })
