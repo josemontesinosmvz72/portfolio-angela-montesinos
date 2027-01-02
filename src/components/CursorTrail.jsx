@@ -4,9 +4,12 @@ import { useEffect, useRef } from 'react'
 const DURATION = 500
 // Píxeles que hay que mover el ratón para dejar otra copia
 const SPACING = 18
-// Las mismas medidas que en index.css: tamaño del puntero y su punta
-const SIZE = 32
-const TIP = { x: 6, y: 3 }
+// El tamaño de cursor.svg. Su punta está en la esquina de arriba a la izquierda
+const WIDTH = 16
+const HEIGHT = 26
+// Lo mismo para cursor-mano.svg, con la punta del índice. Como en index.css
+const HAND = { width: 24, height: 28, x: 10, y: 1 }
+const CLICKABLE = 'a[href], button, summary, label, [role="button"]'
 
 // Copias del puntero que se quedan detrás al moverlo, como a cámara lenta.
 // Solo con ratón y si no se pide menos movimiento
@@ -19,6 +22,8 @@ function CursorTrail() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const cursor = new Image()
     cursor.src = '/assets/cursor.svg'
+    const hand = new Image()
+    hand.src = '/assets/cursor-mano.svg'
     let clones = []
     let last = null
     let frame = 0
@@ -35,10 +40,11 @@ function CursorTrail() {
       clones = clones.filter((clone) => now - clone.time < DURATION)
       context.clearRect(0, 0, element.clientWidth, element.clientHeight)
 
-      for (const { x, y, time } of clones) {
+      for (const { x, y, time, clickable } of clones) {
         // Cuanto más vieja la copia, más transparente
         context.globalAlpha = Math.max(0, 1 - (now - time) / DURATION) * 0.7
-        context.drawImage(cursor, x - TIP.x, y - TIP.y, SIZE, SIZE)
+        if (clickable) context.drawImage(hand, x - HAND.x, y - HAND.y, HAND.width, HAND.height)
+        else context.drawImage(cursor, x, y, WIDTH, HEIGHT)
       }
 
       // Sin copias que pintar se para, hasta que se vuelva a mover
@@ -47,7 +53,8 @@ function CursorTrail() {
 
     const move = (event) => {
       if (event.pointerType !== 'mouse' || reducedMotion.matches) return
-      const point = { x: event.clientX, y: event.clientY }
+      const clickable = Boolean(event.target.closest(CLICKABLE))
+      const point = { x: event.clientX, y: event.clientY, clickable }
       if (last && Math.hypot(point.x - last.x, point.y - last.y) < SPACING) return
       // La copia se deja donde estaba el puntero, no debajo de donde está ahora
       if (last) clones.push({ ...last, time: performance.now() })
